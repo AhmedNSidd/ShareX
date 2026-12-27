@@ -38,12 +38,13 @@ using Bitmap = SkiaSharp.SKBitmap;
 namespace ShareX.ScreenCaptureLib
 {
     /// <summary>What scrolling capture needs from the desktop. Tests replace it; the default uses the platform services.</summary>
-    internal class ScrollingCaptureHost
+    internal class ScrollingCaptureHost(bool hdrScreenshotColorCorrection = false)
     {
         public virtual FeatureSupport CaptureSupport => PlatformServices.Current.ScreenCapture.Support;
         public virtual IInputService Input => PlatformServices.Current.Input;
         public virtual void ActivateWindow(long handle) => PlatformServices.Current.Windows.ActivateWindow(handle);
-        public virtual Task<SKBitmap?> CaptureAsync(Rectangle rectangle) => new Screenshot { CaptureCursor = false }.CaptureRectangleAsync(rectangle);
+        public virtual Task<SKBitmap?> CaptureAsync(Rectangle rectangle) => CreateScreenshot().CaptureRectangleAsync(rectangle);
+        internal Screenshot CreateScreenshot() => new Screenshot { CaptureCursor = false, HDRScreenshotColorCorrection = hdrScreenshotColorCorrection };
         public virtual Task<(Rectangle Rectangle, PlatformWindow? Window)?> SelectAsync(RegionCaptureOptions options) => RegionCaptureTasks.GetRectangleRegionAsync(options);
         public virtual Task Delay(int milliseconds, CancellationToken cancellationToken) => Task.Delay(Math.Max(0, milliseconds), cancellationToken);
 
@@ -82,7 +83,8 @@ namespace ShareX.ScreenCaptureLib
         private Rectangle selectedRectangle;
         private readonly RegionCaptureOptions? regionCaptureOptions;
 
-        public ScrollingCaptureManager(ScrollingCaptureOptions options, RegionCaptureOptions? regionCaptureOptions = null) : this(options, new ScrollingCaptureHost())
+        public ScrollingCaptureManager(ScrollingCaptureOptions options, RegionCaptureOptions? regionCaptureOptions = null, bool hdrScreenshotColorCorrection = false)
+            : this(options, new ScrollingCaptureHost(hdrScreenshotColorCorrection))
         {
             this.regionCaptureOptions = regionCaptureOptions;
         }

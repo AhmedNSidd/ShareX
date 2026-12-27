@@ -87,6 +87,14 @@ public sealed class ScrollingCaptureBackendTests
         return manager;
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void FramesUseTheHdrColorCorrectionSetting(bool enabled)
+    {
+        Assert.Equal(enabled, new ScrollingCaptureHost(enabled).CreateScreenshot().HDRScreenshotColorCorrection);
+    }
+
     [Fact]
     public async Task AutoTopSendsOnlyTheInputThisDesktopAllows()
     {

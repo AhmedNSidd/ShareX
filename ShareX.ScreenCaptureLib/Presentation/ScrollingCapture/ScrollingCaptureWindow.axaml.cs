@@ -68,9 +68,10 @@ public partial class ScrollingCaptureWindow : Window
         ScrollingCaptureOptions options,
         Action<SKBitmap>? uploadRequested,
         Action? playNotificationSound,
-        RegionCaptureOptions? regionCaptureOptions)
+        RegionCaptureOptions? regionCaptureOptions,
+        bool hdrScreenshotColorCorrection = false)
     {
-        _service = new ScrollingCaptureService(options, regionCaptureOptions);
+        _service = new ScrollingCaptureService(options, regionCaptureOptions, hdrScreenshotColorCorrection);
         _viewModel = new ScrollingCaptureWindowViewModel();
         _uploadRequested = uploadRequested;
         _playNotificationSound = playNotificationSound;

@@ -899,7 +899,8 @@ namespace ShareX
             await ScrollingCaptureWindowIntegration.StartStopAsync(taskSettings.CaptureSettingsReference.ScrollingCaptureOptions,
                 img => UploadManager.RunImageTask(img, taskSettings),
                 () => PlayNotificationSoundAsync(NotificationSound.ActionCompleted, taskSettings),
-                taskSettings.CaptureSettingsReference.RegionCaptureOptions);
+                taskSettings.CaptureSettingsReference.RegionCaptureOptions,
+                taskSettings.CaptureSettings.HDRScreenshotColorCorrection);
         }
 
         public static void OpenAutoCapture(TaskSettings taskSettings = null)

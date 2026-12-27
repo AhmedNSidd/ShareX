@@ -47,7 +47,8 @@ public static class ScrollingCaptureWindowIntegration
         ScrollingCaptureOptions options,
         Action<SKBitmap>? uploadRequested = null,
         Action? playNotificationSound = null,
-        RegionCaptureOptions? regionCaptureOptions = null)
+        RegionCaptureOptions? regionCaptureOptions = null,
+        bool hdrScreenshotColorCorrection = false)
     {
         AvaloniaBootstrapper.EnsureInitialized();
         TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -58,7 +59,7 @@ public static class ScrollingCaptureWindowIntegration
             {
                 if (_window == null)
                 {
-                    _window = new ScrollingCaptureWindow(options, uploadRequested, playNotificationSound, regionCaptureOptions);
+                    _window = new ScrollingCaptureWindow(options, uploadRequested, playNotificationSound, regionCaptureOptions, hdrScreenshotColorCorrection);
                     _window.Closed += (_, _) => _window = null;
                     _window.Show();
                 }
